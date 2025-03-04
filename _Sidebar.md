@@ -1,3 +1,6 @@
+- A vida é curta demais
+- para ficar irritado
+
 ### Navegação Rápida
 
 - [Visão Geral](#visão-geral)
@@ -13,7 +16,7 @@
 
 ### Links Úteis
 
-- [Repositório no GitHub](https://github.com/seu-usuario/buscador-pdf)
+- [Repositório no GitHub](https://github.com/quietbytesilence/buscador-de-pdf)
 - [Documentação do PyMuPDF](https://pymupdf.readthedocs.io/)
 - [Download do Python](https://www.python.org/downloads/)
 
