@@ -143,6 +143,7 @@ trecho = texto[max(0, inicio-70):min(len(texto), fim+70)]
 
 ### 4. O script funciona com PDFs escaneados?
 Não, o script não funciona com PDFs escaneados (imagens). Ele depende de texto extraível.
+- Uma dica!: Para usar o software em documentos escaneados (se reconhecimento OCR), abra no navegador Google Chrome. A nova versão extraí o texto automaticamente, depois é só salvar o arquivo e usar o programa.
 
 ---
 
