@@ -1,158 +1,149 @@
-Aqui está um exemplo de conteúdo para a **página Wiki** do seu projeto no GitHub. A Wiki pode ser usada para fornecer documentação detalhada, tutoriais, FAQs e muito mais. Vou dividir em seções para facilitar a navegação.
+_Welcome to the buscador-de-pdf wiki!_
 
----
+# Wiki do Projeto: Buscador de Termos em PDF
 
-# Wiki do Buscador de Termos em PDFs
-
-Bem-vindo à Wiki do projeto **Buscador de Termos em PDFs**! Aqui você encontrará informações detalhadas sobre como usar, configurar e contribuir para o projeto.
+Bem-vindo à Wiki do projeto **Buscador de Termos em PDF**! Aqui você encontrará informações detalhadas sobre o projeto, como configurá-lo, usá-lo e contribuir.
 
 ---
 
 ## Índice
 
 1. [Visão Geral](#visão-geral)
-2. [Instalação](#instalação)
-3. [Como Usar](#como-usar)
-   - [Preparação](#preparação)
-   - [Execução](#execução)
-   - [Exemplo de Uso](#exemplo-de-uso)
-4. [Otimização e Desempenho](#otimização-e-desempenho)
-5. [FAQ](#faq)
-6. [Contribuição](#contribuição)
-7. [Licença](#licença)
+2. [Funcionalidades](#funcionalidades)
+3. [Configuração](#configuração)
+4. [Como Usar](#como-usar)
+5. [Exemplos](#exemplos)
+6. [Personalização](#personalização)
+7. [Contribuição](#contribuição)
+8. [Perguntas Frequentes (FAQ)](#perguntas-frequentes-faq)
+9. [Licença](#licença)
+10. [Contato](#contato)
 
 ---
 
 ## Visão Geral
 
-O **Buscador de Termos em PDFs** é uma ferramenta Python que permite buscar termos específicos em arquivos PDFs. Ele é útil para:
-- Pesquisar palavras-chave em grandes volumes de documentos.
-- Gerar um PDF consolidado com as páginas onde os termos foram encontrados.
-- Destacar as ocorrências dos termos no PDF de saída.
-
-O script suporta:
-- Busca de termos individuais.
-- Busca de termos combinados (usando `&`).
-- Processamento em paralelo para melhor desempenho.
+O **Buscador de Termos em PDF** é um script Python que permite buscar termos específicos em arquivos PDF dentro de uma pasta e suas subpastas. Ele suporta buscas por termos individuais e combinações de termos (usando `&`). O script exibe os resultados no terminal e gera um PDF com as páginas relevantes e os termos destacados.
 
 ---
 
-## Instalação
+## Funcionalidades
 
-### Requisitos
+- **Busca recursiva**: Procura termos em todos os PDFs de uma pasta e subpastas.
+- **Suporte a múltiplos termos**: Busca por vários termos de uma vez.
+- **Combinações de termos**: Use `&` para buscar páginas que contenham todos os termos especificados.
+- **Exibição de contexto**: Mostra trechos do texto com 70 caracteres antes e depois do termo.
+- **Geração de PDF**: Cria um novo PDF com as páginas relevantes e os termos destacados.
 
-- Python 3.7 ou superior.
-- Bibliotecas: `PyMuPDF` (`fitz`), `tqdm`, `argparse`.
+---
 
-### Passos
+## Configuração
 
-1. Clone o repositório:
+### Pré-requisitos
+
+- Python 3.x instalado.
+- Biblioteca PyMuPDF (`fitz`) instalada.
+
+### Instalação
+
+1. Clone este repositório ou baixe o script `buscador.py`.
+2. Instale a biblioteca PyMuPDF:
    ```bash
-   git clone https://github.com/seu-usuario/buscador-pdfs.git
-   cd buscador-pdfs
+   pip install pymupdf
    ```
-
-2. Instale as dependências:
-   ```bash
-   pip install -r requirements.txt
+3. Crie um arquivo `termos.txt` na mesma pasta do script. Adicione os termos de busca, um por linha. Para combinações de termos, use `&`:
    ```
-
-   Ou instale manualmente:
-   ```bash
-   pip install pymupdf tqdm
+   Gustavo
+   Carneiro
+   Gustavo & Carneiro
+   Telecomunicações
    ```
 
 ---
 
 ## Como Usar
 
-### Preparação
-
-1. Crie um arquivo de texto (`wordlist.txt`) com os termos de busca, um por linha. Exemplo:
-   ```
-   Python
-   Machine Learning
-   IA & Inteligência Artificial
-   ```
-
-2. Coloque os PDFs que deseja processar em um diretório (por exemplo, `documentos/`).
-
-### Execução
-
-Execute o script via linha de comando:
-
-```bash
-python buscador_pdfs.py -w wordlist.txt -p /caminho/para/pdfs -o resultado.pdf
-```
-
-#### Argumentos:
-
-- `-w` ou `--wordlist`: Arquivo de texto com os termos de busca (obrigatório).
-- `-p` ou `--path`: Diretório onde os PDFs estão armazenados (padrão: diretório atual).
-- `-o` ou `--output`: Nome do arquivo PDF de saída (padrão: `Resultados_DATA_HORA.pdf`).
-
-### Exemplo de Uso
-
-1. Crie um arquivo `wordlist.txt`:
-   ```
-   Python
-   Machine Learning
-   IA & Inteligência Artificial
-   ```
-
+1. Coloque os arquivos PDF na pasta onde o script será executado (ou em subpastas).
 2. Execute o script:
    ```bash
-   python buscador_pdfs.py -w wordlist.txt -p documentos/ -o resultado_final.pdf
+   python3 buscador.py
    ```
-
-3. Verifique o arquivo `resultado_final.pdf` para ver as páginas com os termos destacados.
-
----
-
-## Otimização e Desempenho
-
-O script foi projetado para ser eficiente, mas aqui estão algumas dicas para melhorar o desempenho:
-
-1. **Processamento em Paralelo**:
-   - O script já usa multiprocessamento para processar vários PDFs ao mesmo tempo.
-   - Certifique-se de que seu hardware tenha núcleos de CPU suficientes para aproveitar ao máximo.
-
-2. **Redução de Operações de I/O**:
-   - Se possível, carregue todos os PDFs na memória para evitar abertura/fechamento repetido de arquivos.
-
-3. **Pré-processamento de Texto**:
-   - Extraia todo o texto dos PDFs de uma vez e armazene em um formato mais rápido de buscar (por exemplo, um banco de dados ou arquivo de texto indexado).
-
-4. **Uso de Bibliotecas Mais Rápidas**:
-   - Substitua `PyMuPDF` por bibliotecas mais rápidas, como `pdfplumber` ou `pdfminer.six`, se adequado ao seu caso de uso.
+3. O script exibirá os resultados no terminal e gerará dois arquivos:
+   - `Resultados_<DATA_HORA>.pdf`: PDF com as páginas relevantes e termos destacados.
 
 ---
 
-## FAQ
+## Exemplos
 
-### 1. Posso usar o script para buscar termos em PDFs com imagens?
-Sim, mas o script só busca texto. Se o PDF contiver imagens com texto, você precisará de uma ferramenta de OCR (Reconhecimento Óptico de Caracteres) para extrair o texto antes.
+### Arquivo `termos.txt`
+```
+Gustavo
+Carneiro
+Gustavo & Carneiro
+Telecomunicações
+```
 
-### 2. Como faço para buscar termos em PDFs protegidos por senha?
-O script não suporta PDFs protegidos por senha. Você precisará remover a senha antes de usar o script.
+### Saída no Terminal
+```
+Processando: ./exemplo.pdf
 
-### 3. Posso processar milhões de páginas?
-Sim, mas o desempenho dependerá do hardware. Para grandes volumes, considere usar máquinas com mais núcleos de CPU e memória RAM.
+Arquivo: ./exemplo.pdf
+Página: 5
+Termo: Gustavo
+Contexto: [...] trecho com a palavra Gustavo [...]
+================================================================================
 
-### 4. Como posso contribuir para o projeto?
-Veja a seção [Contribuição](#contribuição) abaixo.
+Arquivo: ./exemplo.pdf
+Página: 10
+Termos combinados: Gustavo & Carneiro
+================================================================================
+```
+
+### Arquivos Gerados
+- `Resultados_20231025_1430.pdf`: PDF com as páginas que contêm os termos.
+- `Resultados.txt`: Relatório textual com todas as ocorrências.
+
+---
+
+## Personalização
+
+- **Termos de busca**: Edite o arquivo `termos.txt` para adicionar ou remover termos.
+- **Contexto no terminal**: O script exibe 70 caracteres antes e depois do termo. Para alterar, modifique o valor no código:
+  ```python
+  trecho = texto[max(0, inicio-70):min(len(texto), fim+70)]
+  ```
 
 ---
 
 ## Contribuição
 
-Contribuições são bem-vindas! Siga os passos abaixo:
+Contribuições são bem-vindas! Siga estas etapas:
 
-1. Faça um fork do repositório.
+1. Faça um fork do projeto.
 2. Crie uma branch para sua feature (`git checkout -b feature/nova-feature`).
 3. Commit suas mudanças (`git commit -m 'Adicionando nova feature'`).
 4. Push para a branch (`git push origin feature/nova-feature`).
 5. Abra um Pull Request.
+
+---
+
+## Perguntas Frequentes (FAQ)
+
+### 1. O script funciona em PDFs protegidos por senha?
+Não, o script não suporta PDFs protegidos por senha.
+
+### 2. Posso usar o script em sistemas operacionais diferentes?
+Sim, o script é compatível com Windows, macOS e Linux, desde que o Python 3.x e o PyMuPDF estejam instalados.
+
+### 3. Como faço para aumentar o tamanho do contexto exibido?
+Modifique o valor `70` no código para o número desejado de caracteres:
+```python
+trecho = texto[max(0, inicio-70):min(len(texto), fim+70)]
+```
+
+### 4. O script funciona com PDFs escaneados?
+Não, o script não funciona com PDFs escaneados (imagens). Ele depende de texto extraível.
+- Uma dica!: Para usar o software em documentos escaneados (sem reconhecimento OCR), abra o arquivo no navegador Google Chrome. A nova versão extraí o texto automaticamente, depois é só salvar o arquivo e usar o programa.
 
 ---
 
@@ -162,12 +153,17 @@ Este projeto está licenciado sob a licença MIT. Veja o arquivo [LICENSE](LICEN
 
 ---
 
-### Links Úteis
+## Contato
 
-- [Documentação do PyMuPDF](https://pymupdf.readthedocs.io/)
-- [Documentação do tqdm](https://tqdm.github.io/)
-- [Como contribuir no GitHub](https://docs.github.com/pt/get-started/quickstart/contributing-to-projects)
+Se tiver dúvidas ou sugestões, entre em contato:
+
+- **Nome**: Gustavo Carneiro
+- **Telegram**: [Lieva](http://t.me/lievasomal)
+- **GitHub**: [quietbytesilence](https://github.com/quietbytesilence)
 
 ---
 
-Espero que essa Wiki seja útil! Se precisar de mais alguma coisa, é só pedir. 🚀
+## Agradecimentos
+
+- À comunidade Python por fornecer ferramentas incríveis.
+- Aos mantenedores do PyMuPDF por uma biblioteca poderosa para manipulação de PDFs.
